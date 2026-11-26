@@ -72,6 +72,7 @@ Note:
    areaPen
    boundsPen
    cu2quPen
+   dashPen
    filterPen
    momentsPen
    perimeterPen
