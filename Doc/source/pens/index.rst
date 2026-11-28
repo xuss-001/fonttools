@@ -71,6 +71,7 @@ Note:
 
    areaPen
    boundsPen
+   contourDirectionPen
    cu2quPen
    filterPen
    momentsPen

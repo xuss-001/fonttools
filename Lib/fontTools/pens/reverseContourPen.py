@@ -1,7 +1,33 @@
 from fontTools.misc.arrayTools import pairwise
 from fontTools.pens.filterPen import ContourFilterPen
 
-__all__ = ["reversedContour", "ReverseContourPen"]
+__all__ = [
+    "reversedContour",
+    "ReverseContourPen",
+    "ContourDirectionPen",
+    "NormalizeContourDirectionPen",
+    "normalizeContourDirections",
+    "normalizeContourDirection",
+    "normaliseContourDirections",
+    "normaliseContourDirection",
+]
+
+
+def __getattr__(name):
+    # ContourDirectionPen needs reversedContour from this module, so importing
+    # it eagerly here would create a circular import.
+    if name in {
+        "ContourDirectionPen",
+        "NormalizeContourDirectionPen",
+        "normalizeContourDirections",
+        "normalizeContourDirection",
+        "normaliseContourDirections",
+        "normaliseContourDirection",
+    }:
+        from fontTools.pens import contourDirectionPen
+
+        return getattr(contourDirectionPen, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 class ReverseContourPen(ContourFilterPen):
